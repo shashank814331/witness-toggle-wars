@@ -77,8 +77,9 @@
 
 ### Remaining Before Sunday Submission (`29 Nov 2026`)
 
-- [ ] Collect volunteer traffic via `https://witness-toggle-wars.vercel.app/` and `recruitment-qr.png` (run `ops/monitor.mjs` no-peeking check Sunday `09:00 IST`)
-- [ ] Sunday `14:00 IST` fixed-horizon freeze & export (`node ops/export.mjs --env prod --experiment-id 1672 --apply` & `--experiment-id 1673 --apply`), finalize `RESULTS.md`, record ≤3 min video (`DEMO_SCRIPT.md`), and submit before `20:00 IST`
+- [x] Freeze & export (`node ops/export.mjs --env prod --experiment-id 1672 --apply` & `--experiment-id 1673 --apply` on `29 Nov 2026`) and finalize `RESULTS.md` (`Inconclusive — retain control`, `P(B>A)=0.7142`, SRM `p=0.179712`, `aa_canary inconclusive`)
+- [x] Generate `demo/witness-demo.mp4` (`demo/make_video.py`, `01:49.30`, `2.57 MB`) & create `WeMakeDevs_Submission.md`
+- [ ] Sign in to `https://www.wemakedevs.org/hackathons/flagsmith/submit` and submit Track 01 form before `20:00 IST`
 
 ## Depth & Reliability Pass (`2026-11-26`)
 

@@ -8,7 +8,8 @@
 - **Pre-registration:** [PREREGISTRATION.md](./PREREGISTRATION.md) (`prereg-v1` tag at `7e4e113` before Production launch)
 - **Results (Real vs. Simulated strictly separated):** [RESULTS.md](./RESULTS.md)
 - **Architecture & 12 Judge Q&As:** [WALKTHROUGH.md](./WALKTHROUGH.md)
-- **Demo Video & Script:** [DEMO_SCRIPT.md](./DEMO_SCRIPT.md) _(recording in progress after Production launch)_
+- **Submission Form Summary:** [WeMakeDevs_Submission.md](./WeMakeDevs_Submission.md)
+- **Demo Video (`01:49`, `2.57 MB`):** [demo/witness-demo.mp4](./demo/witness-demo.mp4) ([DEMO_SCRIPT.md](./DEMO_SCRIPT.md))
 
 ---
 

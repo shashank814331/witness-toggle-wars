@@ -6,23 +6,28 @@
 
 ## 1. REAL USERS (`Production` Environment)
 
-- **Status:** **LIVE in Production** (Started `2026-11-28 18:29:13 IST` / `2026-11-28T12:59:13Z`; fixed-horizon freeze **`29 Nov 2026, 14:00 IST`**)
+- **Status:** **FROZEN (`29 Nov 2026`) — Honest Verdict: Inconclusive (Retain `control`)**
+- **Window:** Launched `2026-11-28 18:29:13 IST` (`2026-11-28T12:59:13Z`) → Exported post-freeze `2026-11-29 18:05 IST` (`2026-11-29T12:35:06Z`)
 - **Live URL:** https://witness-toggle-wars.vercel.app/ (QR: [recruitment-qr.png](./recruitment-qr.png))
 - **Pre-registration tag:** `prereg-v1` (commit `7e4e11379d4495c9093993016beb4ce43868da94`, pushed `2026-11-26 20:31 IST` before Production experiments started)
 - **Production Experiments (Flagsmith Project `56540`):**
   - Primary (`feedback_style`): **`1672`** (`witness_feedback_style_prod`, `status: running`, `started_at: 2026-11-28T12:59:13.899946Z`)
   - A/A Canary (`aa_canary`): **`1673`** (`witness_aa_canary_prod`, `status: running`, `started_at: 2026-11-28T12:59:15.149526Z`)
-- **2-Browser Live Production Smoke Test (`2026-11-28 18:31 IST`):** **PASS** — Verified both `counterexample` and `control` arms in isolated headless Chrome incognito sessions on `https://witness-toggle-wars.vercel.app/` (`in_experiment: true`, no fallback-to-control, `0` CSP errors, `0` pre-consent calls, `$flag_exposure` + events returned HTTP `202 Accepted`; Production warehouse `12937` ingested `21` events across `5` unique types).
+  - Warehouse (`12937`): **`26`** total events received across **`5`** unique event types (`$flag_exposure` + session events; `last_event_received_at: 2026-11-29T10:16:14.796000+00:00`).
+- **2-Browser Live Production Smoke Test (`2026-11-28 18:31 IST`):** **PASS** — Verified both `counterexample` and `control` arms in isolated headless Chrome incognito sessions on `https://witness-toggle-wars.vercel.app/` (`in_experiment: true`, no fallback-to-control, `0` CSP errors, `0` pre-consent calls, `$flag_exposure` + events returned HTTP `202 Accepted`).
 
 | Arm (`feedback_style`) | Triggered Exposures | `core_set_completed` | `challenge1_solved` | `transfer_solved` (Guardrail) | `gave_up` | `feedback_render_error` |
 | ---------------------- | ------------------- | -------------------- | ------------------- | ----------------------------- | --------- | ----------------------- |
-| `control`              | _TBD at freeze_     | _TBD_                | _TBD_               | _TBD_                         | _TBD_     | _TBD_                   |
-| `counterexample`       | _TBD at freeze_     | _TBD_                | _TBD_               | _TBD_                         | _TBD_     | _TBD_                   |
+| `control`              | **1**               | **1** (`100%`)       | **1** (`100%`)      | **1** (`100%`)                | **0**     | **0**                   |
+| `counterexample`       | **4**               | **4** (`100%`)       | **4** (`100%`)      | **4** (`100%`)                | **0**     | **0**                   |
 
-- **Flagsmith Bayesian Engine Summary:** _Pending freeze export (`evidence/prod/`)._
-- **A/A Canary (`aa_canary`):** _Pending freeze export._
-- **Independent Check (`analysis/verify.py`):** _Pending freeze export._
-- **Pre-Registered Verdict:** _Pending freeze._
+- **Flagsmith Bayesian Engine Summary ([results-1672-2026-11-29T12-34-49-714Z.json](./evidence/prod/results-1672-2026-11-29T12-34-49-714Z.json)):** Built-in `inference.counterexample = null` (`N = 5` is below Flagsmith Cloud's minimum sample threshold for posterior inference).
+- **A/A Canary (`aa_canary` — `1673`, [results-1673-2026-11-29T12-35-06-369Z.json](./evidence/prod/results-1673-2026-11-29T12-35-06-369Z.json)):** `control`: `4` exposures / `4` conversions (`100%`) vs `aa_b`: `1` exposure / `1` conversion (`100%`); `srm_chi2 = 1.8`, `srm_p_value = 0.179712`, `srm_alert = false`, `prob_b_beats_a = 0.2849`, **`verdict = "inconclusive"`**.
+- **Independent Check (`analysis/verify.py`, 200k Beta(1,1)-Binomial MC):**
+  - `core_set_completed`: `srm_chi2 = 1.8`, `srm_p_value = 0.179712`, `srm_alert = false`, `prob_b_beats_a = 0.7142`, `rel_lift_median = +0.1941`, `rel_lift_ci95 = [-0.3844, +4.3524]`, **`verdict = "inconclusive"`**.
+  - `transfer_solved` guardrail: `1/1` (`control`) vs `4/4` (`counterexample`), `prob_b_beats_a = 0.7142`, `verdict = "inconclusive"` (no guardrail regression observed).
+  - `feedback_render_error`: `0` errors in both arms.
+- **Pre-Registered Verdict:** **`Inconclusive — retain control`**. Under `PREREGISTRATION.md` Section 4, shipping `counterexample` requires `P(B > A) >= 95%` (`71.42% < 95%`). With `N = 5` triggered Production sessions (`1` control / `4` counterexample), the `95%` credible interval `[-38.4%, +435.2%]` spans both negative and positive lifts, so the experiment stays on `control` with zero post-hoc rule bending.
 
 ---
 
@@ -33,6 +38,7 @@
 | Timestamp (IST)        | `control` exposures | `counterexample` exposures | SRM $p$-value | SRM Alert | `aa_canary` status |
 | ---------------------- | ------------------- | -------------------------- | ------------- | --------- | ------------------ |
 | 28 Nov 2026, 18:32 IST | 1                   | 3                          | 0.317311      | OK        | inconclusive       |
+| 29 Nov 2026, 18:05 IST | 1                   | 4                          | 0.179712      | OK        | inconclusive       |
 
 ---
 
