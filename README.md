@@ -9,7 +9,8 @@
 - **Results (Real vs. Simulated strictly separated):** [RESULTS.md](./RESULTS.md)
 - **Architecture & 12 Judge Q&As:** [WALKTHROUGH.md](./WALKTHROUGH.md)
 - **Submission Form Summary:** [WeMakeDevs_Submission.md](./WeMakeDevs_Submission.md)
-- **Demo Video (`01:49`, `2.57 MB`):** [demo/witness-demo.mp4](./demo/witness-demo.mp4) ([DEMO_SCRIPT.md](./DEMO_SCRIPT.md))
+- **Demo Video (Public Drive, `0:53`):** https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk
+- **Full Narrated Repo Cut (`01:49`, `2.57 MB`):** [demo/witness-demo.mp4](./demo/witness-demo.mp4) ([DEMO_SCRIPT.md](./DEMO_SCRIPT.md))
 
 ---
 

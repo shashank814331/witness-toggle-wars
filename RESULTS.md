@@ -9,6 +9,7 @@
 - **Status:** **FROZEN (`29 Nov 2026`) — Honest Verdict: Inconclusive (Retain `control`)**
 - **Window:** Launched `2026-11-28 18:29:13 IST` (`2026-11-28T12:59:13Z`) → Exported post-freeze `2026-11-29 18:05 IST` (`2026-11-29T12:35:06Z`)
 - **Live URL:** https://witness-toggle-wars.vercel.app/ (QR: [recruitment-qr.png](./recruitment-qr.png))
+- **Demo Video (Public Google Drive, `0:53`):** https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk (Narrated repo cut: [demo/witness-demo.mp4](./demo/witness-demo.mp4))
 - **Pre-registration tag:** `prereg-v1` (commit `7e4e11379d4495c9093993016beb4ce43868da94`, pushed `2026-11-26 20:31 IST` before Production experiments started)
 - **Production Experiments (Flagsmith Project `56540`):**
   - Primary (`feedback_style`): **`1672`** (`witness_feedback_style_prod`, `status: running`, `started_at: 2026-11-28T12:59:13.899946Z`)

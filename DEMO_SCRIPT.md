@@ -1,5 +1,8 @@
 # Demo Script — Witness (≤ 3 Minutes)
 
+- **Public Demo Video (Google Drive, `0:53`):** https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk
+- **Full Narrated Repo Cut (`01:49`, `2.57 MB`):** [demo/witness-demo.mp4](./demo/witness-demo.mp4) (generated via [demo/make_video.py](./demo/make_video.py))
+
 1. **Scene 1 — The Problem (0:00–0:20):** Show a classic `"7 of 8 checks passed."` autograder failure vs. revealing one concrete failing case (`2026-1-29`). Explain the open research debate (Becker 2016 vs. Denny et al. 2014 / Santos & Becker 2024).
 2. **Scene 2 — Hypothesis & Pre-Registration (0:20–0:40):** Show [PREREGISTRATION.md](./PREREGISTRATION.md), the `prereg-v1` git tag (`7e4e113` pushed `2026-11-26 20:31 IST`, predating Production start `2026-11-28 18:29 IST`), and Challenge 3's transfer guardrail.
 3. **Scene 3 — Side-by-Side Live Triggered Exposure on https://witness-toggle-wars.vercel.app/ (0:40–1:20):** Open two fresh incognito sessions (`control` vs `counterexample`). Show consent screen, Network tab proving zero `feedback_style` `$flag_exposure` before failure, submit `^\d{4}-\d{1,2}-\d{2}$` on Challenge 1, and compare both feedback boxes alongside Flagsmith flag config (`feature get feedback_style --json`).

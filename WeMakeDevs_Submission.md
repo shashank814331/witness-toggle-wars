@@ -4,8 +4,10 @@
 - **Track:** `Track 01 — Test Something Real`
 - **Tagline / Short Description:** `Pre-registered Flagsmith A/B lab testing whether one concrete counterexample beats pass-count feedback in regex debugging without hurting unaided transfer.`
 - **GitHub Repository URL:** `https://github.com/shashank814331/witness-toggle-wars`
+- **GitHub Code + Evidence Branch:** `https://github.com/shashank814331/witness-toggle-wars/tree/feat/depth-and-reliability`
 - **Live Demo URL:** `https://witness-toggle-wars.vercel.app/`
-- **Demo Video URL:** `https://github.com/shashank814331/witness-toggle-wars/blob/feat/depth-and-reliability/demo/witness-demo.mp4`
+- **Demo Video URL (Public Google Drive, `0:53`):** `https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk`
+- **Repo Demo Video Backup (`01:49`, `2.57 MB`):** `https://github.com/shashank814331/witness-toggle-wars/blob/feat/depth-and-reliability/demo/witness-demo.mp4`
 - **Pre-Registration Tag:** `https://github.com/shashank814331/witness-toggle-wars/tree/prereg-v1` (`7e4e113`, pushed `2026-11-26 20:31 IST`, 41 hours before Production launch)
 
 ## Project Description
