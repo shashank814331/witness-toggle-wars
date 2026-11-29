@@ -1,34 +1,32 @@
 # WeMakeDevs Submission — Witness (`Track 01: Test Something Real`)
 
-Copy-paste ready answers mapped 1-to-1 to `https://www.wemakedevs.org/hackathons/flagsmith/submit`.
+Final non-overlapping, copy-paste answers mapped 1-to-1 to `https://www.wemakedevs.org/hackathons/flagsmith/submit`.
 
 ---
 
-## Part 1 of 3 — Project Basics
+## Part 1 of 3 — Basics
 
-### 1. Project title (required)
+### 1. Project title (`required`)
 
 ```text
 Witness: A Pre-Registered Flagsmith Experiment on Counterexample Feedback
 ```
 
-### 2. Which tracks are you entering? (required)
+### 2. Which tracks are you entering? (`required`)
 
-- `[x]` **Track 1 — Test Something Real**
+- `[x]` **`Track 1 — Test Something Real`**
 
-### 3. Demo video (required — under 3 minutes, on YouTube or Loom, public or unlisted)
+### 3. Demo video (`required` — Under 3 minutes, YouTube or Loom, public or unlisted)
 
-- Upload `demo/witness-demo.mp4` (`01:49.30`, `2.57 MB`, voiced + captioned) to **Loom** or **YouTube (Unlisted)** and paste that URL.
-- **Public Google Drive backup (`0:53`, HTTP `200`, Anyone with the link):** `https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk`
-- **GitHub repo narrated MP4 (`01:49.30`, `2.57 MB`):** `https://github.com/shashank814331/witness-toggle-wars/blob/feat/depth-and-reliability/demo/witness-demo.mp4`
+```text
+https://youtu.be/ANAiP88Fszw?si=BbQnvO1Uny0EcDKd
+```
 
-### 4. GitHub repository (required — public, README with setup & Flagsmith usage)
+### 4. GitHub repository (`required` — public, with README)
 
 ```text
 https://github.com/shashank814331/witness-toggle-wars
 ```
-
-_(Pre-registration tag `prereg-v1` @ `7e4e113`; post-freeze results, exports, `analysis/verify.py`, and demo video are on `feat/depth-and-reliability`: `https://github.com/shashank814331/witness-toggle-wars/tree/feat/depth-and-reliability`.)_
 
 ### 5. Live demo or deployment
 
@@ -36,69 +34,64 @@ _(Pre-registration tag `prereg-v1` @ `7e4e113`; post-freeze results, exports, `a
 https://witness-toggle-wars.vercel.app/
 ```
 
-### 6. What did you build, and what problem does it solve? (required)
+### 6. What did you build, and what problem does it solve? (`required` — Who uses it, and how does it work?)
 
 ```text
-Programming autograders and CI checks usually print pass counts only ("7 of 8 checks passed."). Computing-education research is divided on whether showing a concrete failing test case speeds up debugging (Becker 2016) or causes shallow overfitting that hurts unaided transfer (Denny et al. 2014; Santos & Becker 2024; Koedinger & Aleven 2007).
+Autograders and CI checks usually print only pass counts ("7 of 8 checks passed."). Computing-education research disagrees on whether revealing a concrete failing test case improves debugging (Becker 2016) or encourages trial-and-error overfitting that hurts unaided transfer (Denny et al. 2014; Santos & Becker 2024; Koedinger & Aleven 2007).
 
-Witness turns that debate into a live, pre-registered Flagsmith Experimentation app built with static Vite + TypeScript (zero framework bloat, strict CSP on Vercel). Participants solve three regex debugging challenges: two core tasks (ISO Date + Semantic Version) where arm assignment activates ONLY on their first failed submission, followed by a third Hex Colour transfer checkpoint where everyone receives pass-count-only feedback so unaided transfer can be audited without leaking hints. Clicking "Practice Without Tracking" runs the full lab locally with zero network requests; opting in ("18+, no PII") generates an anonymous `wit_<uuid>` in localStorage and records clean triggered-exposure metrics.
+Witness turns that open question into a fast 5-minute regex debugging workbench for developers, students, and educators. Users face three deterministic challenges (ISO Date, Semantic Version, and an unaided Hex Colour transfer checkpoint) inside a ReDoS-safe pure client engine (200-char input cap, 50 ms per-test guard). An upfront consent screen gives two choices: "Practice Without Tracking" runs 100% offline, while "Start Experiment" assigns an anonymous session ID (`wit_<uuid>`, 18+, zero PII) and reveals a post-session counterfactual comparison of both feedback styles.
 ```
 
-### 7. Which parts of Flagsmith did you use? (required)
+### 7. Which parts of Flagsmith did you use? (`required`)
 
 ```text
-- Flagsmith Multivariate Feature Flags + Experimentation (`feedback_style` with keyed variant `counterexample`, and A/A canary `aa_canary` with keyed variant `aa_b`).
-- `@flagsmith/flagsmith` JS/TS SDK (`createFlagsmithInstance`, `enableEvents: true`, `preventFetch: true`, `cacheFlags: false`, `identify(vid)`, synchronous `getExperimentFlag()`, `trackEvent()`, `flushEvents()` with `keepalive: true` fetch and `FlagSource.SERVER` guard so offline/fallback sessions never emit fake exposures).
-- Flagsmith Managed Data Warehouse (`warehouse_type: "flagsmith"`) tracking 5 case-sensitive metrics (`core_set_completed`, `challenge1_solved`, `gave_up`, `transfer_solved`, `feedback_render_error`) + `$flag_exposure`.
-- `@flagsmith/cli` v2.0.0 (`feature create`, `feature variant add --key`, `api`) wrapped in idempotent Node ops scripts (`ops/provision.mjs`, `ops/monitor.mjs`, `ops/export.mjs`) with strict Development vs Production isolation (`Production` IDs 1672/1673, `Development` IDs 1429/1430).
+- Multivariate Feature Flags & Experimentation: `feedback_style` (keyed variant `counterexample`, 50/50 split) and A/A sanity flag `aa_canary` (keyed variant `aa_b`, 50/50 split).
+- `@flagsmith/flagsmith` v12.6.0 SDK: `createFlagsmithInstance`, `identify()`, `getExperimentFlag()`, `trackEvent()`, `flushEvents()`, custom `keepalive: true` fetch wrapper, and `FlagSource.SERVER` check so offline/fallback sessions never log exposures.
+- Managed Data Warehouse (`warehouse_type: "flagsmith"`): tracks `$flag_exposure` plus 5 case-sensitive metrics (`core_set_completed`, `challenge1_solved`, `gave_up`, `transfer_solved`, `feedback_render_error`).
+- `@flagsmith/cli` v2.0.0: wrapped by dry-run-by-default Node scripts (`ops/provision.mjs`, `ops/monitor.mjs`, `ops/export.mjs`) keeping Development (1429/1430) strictly isolated from Production (1672/1673).
 ```
 
 ---
 
-## Part 2 of 3 — Track 1 Details
+## Part 2 of 3 — Track Details
 
-### 8. [Track 1] Test Something Real: Walk us through your experiment
+### 8. `[Track 1] Test Something Real: Walk us through your experiment`
+
+_(Covers: hypothesis, variants + split, metrics/events, results + simulated traffic)_
 
 ```text
-Hypothesis (pre-registered behind git tag `prereg-v1` at commit `7e4e113` 41 hours before Production launch):
-Among consenting participants (`wit_<uuid>`) who fail at least one non-syntax submission on Core Challenge 1 or 2, displaying one concrete failing input (`counterexample`: "7 of 8 checks passed. `2026-1-29` should NOT match, but your pattern matched it.") vs count-only feedback (`control`: "7 of 8 checks passed.") increases `core_set_completed` by >=10% relative without lowering unaided `transfer_solved` on Challenge 3.
+Hypothesis (locked behind git tag `prereg-v1` at `7e4e113` 41 hours before Production launch):
+Among consenting participants who fail at least one submission on Challenge 1 or 2, showing one concrete failing test case (`counterexample`: "7 of 8 checks passed. `2026-1-29` should NOT match, but your pattern matched it.") vs pass counts only (`control`: "7 of 8 checks passed.") increases `core_set_completed` by >=10% relative without lowering unaided `transfer_solved` on Challenge 3.
 
 Variants, Traffic Split & Triggered Exposure:
-- Flag `feedback_style` (Exp `1672` Prod / `1429` Dev): 50/50 split (`control` vs `counterexample`, variation key `counterexample`, 100% rollout of triggered users). Crucially, `getExperimentFlag('feedback_style')` is called ONLY at the first failed core attempt so first-try solvers never pollute the denominator.
-- A/A Canary `aa_canary` (Exp `1673` Prod / `1430` Dev): 50/50 split (`control` vs `control_copy`, key `aa_b`), identical UI, evaluated right after consent to verify allocator health.
+Both arms share identical UI before any failure. `getExperimentFlag('feedback_style')` (Prod Exp `1672`) triggers 50/50 assignment ONLY on the first failed Challenge 1/2 attempt so first-try solvers never dilute the exposure denominator. A/A canary `aa_canary` (Prod Exp `1673`, 50/50 `control` vs `aa_b`, identical UI) evaluates immediately after consent. All 5 occurrence/count events fire once per `wit_<uuid>` and flush on `pagehide`/Finish.
 
-Metrics Tracked (exact case-sensitive events):
-- Primary: `core_set_completed` (occurrence, up)
-- Secondary: `challenge1_solved` (occurrence, up), `gave_up` (occurrence, down)
-- Guardrails: `transfer_solved` on C3 (occurrence, not_decrease), `feedback_render_error` (count, not_increase)
-All occurrence metrics are guarded once-per-identity in localStorage and flushed reliably on `pagehide`, `visibilitychange`, and Finish.
-
-Results — Real Production vs Strictly Separated Development Calibration:
-1. Production (`1672` & `1673`, frozen 29 Nov 2026): Warehouse `12937` ingested 26 events across 5 metrics. Triggered N = 5: `control` (1/1 `core_set_completed`, 1/1 `challenge1_solved`, 1/1 `transfer_solved`, 0 `gave_up`, 0 errors) vs `counterexample` (4/4 core, 4/4 C1, 4/4 transfer, 0 gave_up, 0 errors). Flagsmith Bayesian `inference` is null at N = 5; our independent 200k-draw Beta(1,1)-Binomial verifier (`analysis/verify.py`) yields P(B > A) = 71.42%, median relative lift = +19.41% (95% CI: [-38.44%, +435.24%]), SRM chi2 = 1.8 (p = 0.179712, no alert), and `aa_canary` `inconclusive` (4/4 vs 1/1, p = 0.179712). Per our pre-registered >=95% rule, the honest verdict is: Inconclusive — retain `control`.
-2. Development Calibration (`SIMULATED`, `1429` & `1430`): 300 automated Playwright Chrome sessions across delta in {0, +0.3, -0.2} (N=100 each) sent 1,307 events across 6 unique types (152 control vs 148 counterexample) and reconciled 100% against local CSV ledgers (`matched_exactly: true`, `control_delta = 0`, `counterexample_delta = 0`, Dev SRM p = 0.817361). Both datasets remain strictly separated in `RESULTS.md`.
+Results (Real Production vs Strictly Separated Development Calibration):
+- Production (`1672` & `1673`, frozen 29 Nov 2026): Warehouse `12937` ingested 26 events across 5 metrics. Triggered N = 5: `control` (1/1 `core_set_completed`, 1/1 `challenge1_solved`, 1/1 `transfer_solved`, 0 `gave_up`, 0 `feedback_render_error`) vs `counterexample` (4/4 core, 4/4 C1, 4/4 transfer, 0 gave_up, 0 errors). Flagsmith built-in Bayesian `inference` is null at N = 5; our independent 200k-draw Beta(1,1)-Binomial verifier (`analysis/verify.py`) yields P(B > A) = 71.42%, median relative lift = +19.41% (95% CI: [-38.44%, +435.24%]), SRM chi2 = 1.8 (p = 0.179712, no alert), and `aa_canary` `inconclusive` (4/4 vs 1/1, p = 0.179712). Per our >=95% pre-registered decision rule, verdict is Inconclusive — retain `control`.
+- Development Calibration (`SIMULATED`, `1429` & `1430`): 300 Playwright Chrome sessions across delta in {0, +0.3, -0.2} sent 1,307 events (152 control vs 148 counterexample) and reconciled 100% with local CSV ledgers (`control_delta = 0`, `counterexample_delta = 0`, Dev SRM p = 0.817361). Freeze artifacts, Python verifier, and full narrated demo (`01:49`) are on branch `feat/depth-and-reliability` (`https://github.com/shashank814331/witness-toggle-wars/tree/feat/depth-and-reliability`).
 ```
 
-### 9. [Track 1] Test Something Real: Experiment results (Upload up to 3 screenshots from `app.flagsmith.com`)
+### 9. `[Track 1] Test Something Real: Experiment results` _(Upload up to 3 Flagsmith UI screenshots, < 5 MB each)_
 
-Capture screenshots (`.png`/`.jpg`, `< 5 MB`) while signed in as `coreteam605@gmail.com` at:
+Screenshot these 3 pages in your signed-in Flagsmith Cloud tab (`coreteam605@gmail.com`):
 
-1. Production Main Experiment `1672`: `https://app.flagsmith.com/project/56540/environment/fUSzWEkMKFAKwiZw3oQ4bP/experiments/1672`
-2. Production A/A Canary `1673`: `https://app.flagsmith.com/project/56540/environment/fUSzWEkMKFAKwiZw3oQ4bP/experiments/1673`
-3. Development Calibration Experiment `1429`: `https://app.flagsmith.com/project/56540/environment/jvXsNxHMx6CRtXZM95CDSY/experiments/1429`
+1. Prod Main (`1672`): `https://app.flagsmith.com/project/56540/environment/fUSzWEkMKFAKwiZw3oQ4bP/experiments/1672`
+2. Prod A/A (`1673`): `https://app.flagsmith.com/project/56540/environment/fUSzWEkMKFAKwiZw3oQ4bP/experiments/1673`
+3. Dev Calibration (`1429`): `https://app.flagsmith.com/project/56540/environment/jvXsNxHMx6CRtXZM95CDSY/experiments/1429`
 
 ---
 
 ## Part 3 of 3 — Feedback
 
-### 10. What did you like about Flagsmith, and what would you improve? (required)
+### 10. What did you like about Flagsmith, and what would you improve? (`required` — What worked, what got in the way, what you want next)
 
 ```text
 What worked well:
-- `getExperimentFlag()` enforcing `FlagSource.SERVER` + `in_experiment` alongside built-in `$flag_exposure` deduplication prevented offline fallbacks and pre-trigger UI states from corrupting experiment denominators.
-- Managed Flagsmith Data Warehouse (`warehouse_type: "flagsmith"`) let us run full 5-metric Bayesian experimentation cleanly without provisioning external Snowflake/ClickHouse infrastructure.
-- Supporting custom `fetch` injection (`keepalive: true`) + `flushEvents()` made short browser sessions reliably deliver all analytics events before tab close.
+- `getExperimentFlag()` checking `FlagSource.SERVER` and `in_experiment` alongside automatic `$flag_exposure` deduplication prevented offline fallbacks and pre-trigger UI states from corrupting experiment denominators.
+- Managed Data Warehouse let us run a full 5-metric Bayesian experiment without standing up external Snowflake/ClickHouse infrastructure.
+- Injecting a custom `keepalive: true` fetch and explicit `flushEvents()` ensured short browser sessions delivered every event reliably.
 
-What got in the way / what to improve next:
-- CLI/API contract consistency: `@flagsmith/cli@2.0.0` `feature get --json` outputs `variants` while the REST `experiments/` API uses `multivariate_feature_state_values`; `experiment-metrics/` `direction` requires `up|down|informational` while `experiments/` `expected_direction` requires underscores (`not_decrease`, `not_increase`). Exposing `flagsmith experiment create/start/export` directly in CLI v2 with `--dry-run` schema validation would eliminate raw JSON boilerplate.
-- Results refresh & threshold transparency: `experiments/{id}/results/refresh/` rate-limits rapid consecutive calls (HTTP 429 cooldown) and shows `inference: null` at small N without stating the minimum sample count needed before Flagsmith displays credible intervals.
+What got in the way & what we would want next:
+- CLI/REST schema drift: `@flagsmith/cli@2.0.0` `feature get --json` returns `variants`, whereas `POST experiments/` expects `multivariate_feature_state_values`; `experiment-metrics/` `direction` uses `up|down|informational` while `experiments/` `expected_direction` requires underscores (`not_decrease`, `not_increase`). First-class `flagsmith experiment create/start/export` subcommands with `--dry-run` payload validation would remove raw REST boilerplate.
+- Results refresh & inference feedback: `/results/refresh/` hits HTTP 429 cooldowns without a `retry_after` field, and `inference: null` at small N would be much clearer if Flagsmith displayed the exact minimum exposure count required before posterior intervals compute.
 ```

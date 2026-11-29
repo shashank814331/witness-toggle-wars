@@ -78,7 +78,7 @@
 ### Remaining Before Sunday Submission (`29 Nov 2026`)
 
 - [x] Freeze & export (`node ops/export.mjs --env prod --experiment-id 1672 --apply` & `--experiment-id 1673 --apply` on `29 Nov 2026`) and finalize `RESULTS.md` (`Inconclusive — retain control`, `P(B>A)=0.7142`, SRM `p=0.179712`, `aa_canary inconclusive`)
-- [x] Generate `demo/witness-demo.mp4` (`demo/make_video.py`, `01:49.30`, `2.57 MB`), verify public Drive video (`https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk`, `0:53`, HTTP `200`), & update `WeMakeDevs_Submission.md` / `README.md` / `RESULTS.md` / `DEMO_SCRIPT.md`
+- [x] Generate `demo/witness-demo.mp4` (`demo/make_video.py`, `01:49.30`, `2.57 MB`), verify live unlisted YouTube video (`https://youtu.be/ANAiP88Fszw?si=BbQnvO1Uny0EcDKd`, `0:52`, HTTP `200`) + Drive mirror, & update `WeMakeDevs_Submission.md` / `README.md` / `RESULTS.md` / `DEMO_SCRIPT.md`
 - [ ] Sign in to `https://www.wemakedevs.org/hackathons/flagsmith/submit` and submit Track 01 form before `20:00 IST`
 
 ## Depth & Reliability Pass (`2026-11-26`)

@@ -1,6 +1,7 @@
 # Demo Script — Witness (≤ 3 Minutes)
 
-- **Public Demo Video (Google Drive, `0:53`):** https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk
+- **Primary Demo Video (YouTube Unlisted, `0:52`):** https://youtu.be/ANAiP88Fszw?si=BbQnvO1Uny0EcDKd
+- **Google Drive Mirror (`0:53`):** https://drive.google.com/file/d/1EHeyORXPdRidk7T1vb-l58Ig-MKD8cUP/view?usp=drivesdk
 - **Full Narrated Repo Cut (`01:49`, `2.57 MB`):** [demo/witness-demo.mp4](./demo/witness-demo.mp4) (generated via [demo/make_video.py](./demo/make_video.py))
 
 1. **Scene 1 — The Problem (0:00–0:20):** Show a classic `"7 of 8 checks passed."` autograder failure vs. revealing one concrete failing case (`2026-1-29`). Explain the open research debate (Becker 2016 vs. Denny et al. 2014 / Santos & Becker 2024).
