@@ -390,13 +390,13 @@ a:focus-visible {
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: #cbd5e1;
+  color: #475569;
   overflow-wrap: anywhere;
 }
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
   .dev-footer {
-    color: #475569;
+    color: #cbd5e1;
   }
 }
 
