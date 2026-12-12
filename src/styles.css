@@ -390,8 +390,14 @@ a:focus-visible {
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: #5f6b7a;
+  color: #cbd5e1;
   overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: light) {
+  .dev-footer {
+    color: #5f6b7a;
+  }
 }
 
 /* ANIMATIONS */
