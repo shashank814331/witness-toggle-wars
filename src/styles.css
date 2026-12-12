@@ -503,9 +503,6 @@ a:focus-visible {
   }
 }
 
-font-size: 0.8125rem;
-color: var(--muted);
-
 @keyframes feedback-fade {
   from {
     opacity: 0;
