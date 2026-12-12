@@ -1,4 +1,3 @@
-
 :root {
   --fg: #172033;
   --bg: #f4f7fb;
@@ -17,9 +16,10 @@
   --space-3: 24px;
   --space-4: 32px;
 
-  --font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'SFMono-Regular', Consolas, monospace;
+  --font-ui:
+    Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -171,8 +171,11 @@ button {
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease,
-    transform 160ms ease, box-shadow 160ms ease;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .btn-primary {
@@ -283,7 +286,9 @@ a:focus-visible {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 .pattern-input:focus {
@@ -498,8 +503,8 @@ a:focus-visible {
   }
 }
 
-  font-size: 0.8125rem;
-  color: var(--muted);
+font-size: 0.8125rem;
+color: var(--muted);
 
 @keyframes feedback-fade {
   from {
